@@ -157,8 +157,7 @@ columns are not 8-byte aligned, so `EscfBatch.parse` over a paged `BytesReferenc
   (16 or 64). Bytes per column and page = `gc.alloc.rate.norm * pageRows / 500`. Pages beyond 25 are shared, to bound memory.
 - `SmallResponseFormatBenchmark` times a whole response of one page of 1 or 100 rows (`us/op` and `B/op` per response):
   the cost of starting a response (formatters, schema), which per-row results hide.
-- `ip` is the only transformed-column schema: `version` needs the `mapper-version` module, which is not on the benchmark
-  classpath.
+- `ip` is the only transformed-column schema. It alternates IPv4-mapped and IPv6 addresses. There is no `version` schema.
 
 ```
 cd benchmarks
